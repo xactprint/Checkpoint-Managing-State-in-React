@@ -1,0 +1,220 @@
+/* On applique box-sizing à tous les éléments. */
+* {
+  box-sizing: border-box;
+}
+
+
+/* Style général du body. */
+body {
+  /* Supprime les marges par défaut du navigateur. */
+  margin: 0;
+
+  /* Définit une police simple et lisible. */
+  font-family: Arial, sans-serif;
+
+  /* Définit une couleur de fond claire. */
+  background: #f4f4f4;
+
+  /* Définit la couleur principale du texte. */
+  color: #222;
+}
+
+
+/* Conteneur principal de l'application. */
+.app {
+  /* Définit une largeur maximale. */
+  max-width: 800px;
+
+  /* Centre horizontalement l'application. */
+  margin: 40px auto;
+
+  /* Ajoute un espace intérieur. */
+  padding: 20px;
+}
+
+
+/* Titre principal. */
+.app h1 {
+  /* Centre le texte. */
+  text-align: center;
+
+  /* Ajoute un espace sous le titre. */
+  margin-bottom: 30px;
+}
+
+
+/* Formulaire. */
+.task-form {
+  /* Affiche les éléments verticalement. */
+  display: flex;
+
+  /* Organise les éléments en colonne. */
+  flex-direction: column;
+
+  /* Ajoute un espace entre les éléments. */
+  gap: 12px;
+
+  /* Couleur du formulaire. */
+  background: white;
+
+  /* Ajoute un espace intérieur. */
+  padding: 20px;
+
+  /* Arrondit les coins. */
+  border-radius: 10px;
+
+  /* Ajoute une ombre légère. */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  /* Ajoute un espace sous le formulaire. */
+  margin-bottom: 25px;
+}
+
+
+/* Champs input et textarea. */
+.task-form input,
+.task-form textarea {
+  /* Ajoute un espace intérieur. */
+  padding: 12px;
+
+  /* Ajoute une bordure. */
+  border: 1px solid #ccc;
+
+  /* Arrondit les champs. */
+  border-radius: 6px;
+
+  /* Définit la taille du texte. */
+  font-size: 16px;
+}
+
+
+/* Permet au textarea d'être redimensionné verticalement. */
+.task-form textarea {
+  resize: vertical;
+
+  /* Définit une hauteur minimale. */
+  min-height: 100px;
+}
+
+
+/* Style général des boutons. */
+button {
+  /* Ajoute un espace intérieur. */
+  padding: 10px 15px;
+
+  /* Supprime la bordure par défaut. */
+  border: none;
+
+  /* Arrondit les boutons. */
+  border-radius: 6px;
+
+  /* Change le curseur. */
+  cursor: pointer;
+
+  /* Définit la taille du texte. */
+  font-size: 14px;
+}
+
+
+/* Liste des tâches. */
+.task-list {
+  /* Affiche les tâches verticalement. */
+  display: flex;
+
+  /* Organise les éléments en colonne. */
+  flex-direction: column;
+
+  /* Ajoute un espace entre les tâches. */
+  gap: 15px;
+}
+
+
+/* Une tâche. */
+.task-item {
+  /* Définit la couleur de fond. */
+  background: white;
+
+  /* Ajoute un espace intérieur. */
+  padding: 20px;
+
+  /* Arrondit les coins. */
+  border-radius: 10px;
+
+  /* Utilise Flexbox. */
+  display: flex;
+
+  /* Sépare le contenu et les boutons. */
+  justify-content: space-between;
+
+  /* Aligne verticalement les éléments. */
+  align-items: center;
+
+  /* Ajoute une ombre. */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+
+/* Tâche terminée. */
+.task-item.completed {
+  /* Réduit légèrement l'opacité. */
+  opacity: 0.6;
+}
+
+
+/* Nom d'une tâche terminée. */
+.task-item.completed h3 {
+  /* Ajoute une ligne au milieu du texte. */
+  text-decoration: line-through;
+}
+
+
+/* Zone contenant les boutons. */
+.task-actions {
+  /* Affiche les boutons sur une ligne. */
+  display: flex;
+
+  /* Ajoute un espace entre les boutons. */
+  gap: 8px;
+}
+
+
+/* Message lorsqu'il n'y a aucune tâche. */
+.empty-message {
+  /* Centre le texte. */
+  text-align: center;
+
+  /* Utilise une couleur grise. */
+  color: #777;
+}
+
+
+/* Message d'erreur. */
+.error {
+  /* Affiche le message en rouge. */
+  color: red;
+
+  /* Supprime les marges inutiles. */
+  margin: 0;
+}
+
+
+/* Adaptation pour les petits écrans. */
+@media (max-width: 600px) {
+
+  /* Les tâches deviennent verticales sur mobile. */
+  .task-item {
+    flex-direction: column;
+
+    /* Aligne le contenu à gauche. */
+    align-items: flex-start;
+
+    /* Ajoute un espace entre les éléments. */
+    gap: 15px;
+  }
+
+
+  /* Les boutons prennent davantage de place. */
+  .task-actions {
+    flex-wrap: wrap;
+  }
+}
